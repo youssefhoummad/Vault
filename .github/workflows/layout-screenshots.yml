@@ -72,7 +72,7 @@ jobs:
             {"id":"seed3","title":"رخصة السياقة","type":"سيارة","owner":"يوسف","file":"doc1.png","mime":"image/png","expiry":"2026-11-01","added":now},
             {"id":"seed4","title":"وصفة طبية","type":"صحة","owner":"","file":"doc1.png","mime":"image/png","expiry":"","added":now}
           ]
-          json.dump({"docs":docs}, open('seed/index.json','w'), ensure_ascii=False)
+          json.dump(docs, open('seed/index.json','w'), ensure_ascii=False)
           PY
           ls -la seed/
       - name: Enable KVM
