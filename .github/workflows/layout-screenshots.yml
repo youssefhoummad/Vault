@@ -8,10 +8,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { device: phone,  api: 34, target: default, arch: x86_64, locale: ar-MA, orient: portrait,  avdprofile: "Nexus 6" }
-          - { device: phone,  api: 34, target: default, arch: x86_64, locale: en-US, orient: portrait,  avdprofile: "Nexus 6" }
-          - { device: tablet, api: 34, target: default, arch: x86_64, locale: ar-MA, orient: landscape, avdprofile: "pixel_c" }
-          - { device: tablet, api: 34, target: default, arch: x86_64, locale: en-US, orient: landscape, avdprofile: "pixel_c" }
+          - { device: phone,  api: 34, target: default, arch: x86_64, locale: ar-MA, avdprofile: "Nexus 6" }
+          - { device: phone,  api: 34, target: default, arch: x86_64, locale: en-US, avdprofile: "Nexus 6" }
+          - { device: tablet, api: 34, target: default, arch: x86_64, locale: ar-MA, avdprofile: "pixel_c" }
+          - { device: tablet, api: 34, target: default, arch: x86_64, locale: en-US, avdprofile: "pixel_c" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -20,7 +20,7 @@ jobs:
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0"
-      - name: Build unsigned debug APK (no secrets needed)
+      - name: Build unsigned APK (no secrets needed)
         run: |
           chmod +x build.sh
           BT=$ANDROID_HOME/build-tools/34.0.0
@@ -32,6 +32,49 @@ jobs:
         run: |
           keytool -genkeypair -v -keystore debug.jks -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
           $ANDROID_HOME/build-tools/34.0.0/apksigner sign --ks debug.jks --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out app.apk app-unsigned.apk
+      - name: Prepare seed files (test PNG + PDF + index.json)
+        run: |
+          mkdir -p seed
+          python3 - <<'PY'
+          import struct, zlib, json, time
+          # 800x600 light-blue PNG with a dark bar (pure stdlib)
+          W,H=800,600
+          raw=b''
+          for y in range(H):
+              raw+=b'\x00'
+              for x in range(W):
+                  if 100<x<700 and 250<y<350: raw+=bytes([30,50,80])
+                  else: raw+=bytes([200,220,235])
+          def chunk(t,d):
+              c=t+d
+              return struct.pack('>I',len(d))+c+struct.pack('>I',zlib.crc32(c))
+          png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',W,H,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(raw))+chunk(b'IEND',b'')
+          open('seed/doc1.png','wb').write(png)
+          # minimal valid 1-page PDF
+          objs=[]
+          objs.append(b'1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n')
+          objs.append(b'2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n')
+          objs.append(b'3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 4 0 R>>>>/Contents 5 0 R>>endobj\n')
+          objs.append(b'4 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\n')
+          stream=b'BT /F1 24 Tf 72 770 Td (Khazna CI test PDF) Tj ET'
+          objs.append(b'5 0 obj<</Length '+str(len(stream)).encode()+b'>>stream\n'+stream+b'\nendstream endobj\n')
+          out=b'%PDF-1.4\n'; offs=[]
+          for o in objs: offs.append(len(out)); out+=o
+          xref=len(out)
+          out+=b'xref\n0 6\n0000000000 65535 f \n'
+          for o in offs: out+=('%010d 00000 n \n'%o).encode()
+          out+=b'trailer<</Size 6/Root 1 0 R>>\nstartxref\n'+str(xref).encode()+b'\n%%EOF'
+          open('seed/doc2.pdf','wb').write(out)
+          now=int(time.time()*1000)
+          docs=[
+            {"id":"seed1","title":"بطاقة التعريف الوطنية","type":"هوية","owner":"يوسف","file":"doc1.png","mime":"image/png","expiry":"2026-12-10","added":now},
+            {"id":"seed2","title":"عقد العمل","type":"عمل","owner":"يوسف","file":"doc2.pdf","mime":"application/pdf","expiry":"2027-06-01","added":now},
+            {"id":"seed3","title":"رخصة السياقة","type":"سيارة","owner":"يوسف","file":"doc1.png","mime":"image/png","expiry":"2026-11-01","added":now},
+            {"id":"seed4","title":"وصفة طبية","type":"صحة","owner":"","file":"doc1.png","mime":"image/png","expiry":"","added":now}
+          ]
+          json.dump({"docs":docs}, open('seed/index.json','w'), ensure_ascii=False)
+          PY
+          ls -la seed/
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -47,24 +90,53 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: |
+            set -x
             adb install -r app.apk
             adb root || true
             sleep 3
             adb shell setprop persist.sys.locale ${{ matrix.locale }}
             adb shell setprop ctl.restart zygote || true
             sleep 25
-            adb shell wm size 1080x1920 || true
+            adb wait-for-device
+            sleep 5
+            SIZE=$(adb shell wm size | tr -d '\r' | awk '/Physical size/{print $3}')
+            W=${SIZE%x*}; H=${SIZE#*x}
+            echo "screen ${W}x${H}"
+            tap() { adb shell input tap $1 $2; sleep 2; }
+            shot() { adb exec-out screencap -p > shots/$1; }
             mkdir -p shots
-            # lock screen (first launch)
+            NX=$((W/2)); NY=$((H*81/100))
+            # seed docs BEFORE first launch (package dir exists after install)
+            adb shell mkdir -p /data/data/com.temzit.vault/files/docs
+            adb push seed/index.json /data/data/com.temzit.vault/files/index.json
+            adb push seed/doc1.png /data/data/com.temzit.vault/files/docs/doc1.png
+            adb push seed/doc2.pdf /data/data/com.temzit.vault/files/docs/doc2.pdf
+            # intro: 4 pages
+            adb shell monkey -p com.temzit.vault -c android.intent.category.LAUNCHER 1
+            sleep 5
+            shot 01_intro_p1.png
+            tap $NX $NY; shot 02_intro_p2.png
+            tap $NX $NY; shot 03_intro_p3.png
+            tap $NX $NY; shot 04_intro_p4.png
+            tap $NX $NY; sleep 3; shot 05_main_docs.png
+            # bottom nav tabs: 3 tabs
+            tap $((W/2)) $((H*96/100)); shot 06_main_center.png
+            tap $((W*25/100)) $((H*96/100)); shot 07_tab_left.png
+            tap $((W*75/100)) $((H*96/100)); shot 08_tab_right.png
+            tap $((W/2)) $((H*96/100))
+            # open first document card
+            tap $((W/2)) $((H*32/100)); sleep 3; shot 09_viewer.png
+            adb shell input keyevent KEYCODE_BACK; sleep 2
+            # rotation: phones must stay portrait (app locks); tablets rotate
+            adb shell settings put system accelerometer_rotation 0
+            adb shell settings put system user_rotation 1
+            sleep 3
             adb shell monkey -p com.temzit.vault -c android.intent.category.LAUNCHER 1
             sleep 4
-            adb exec-out screencap -p > shots/01_lock.png
-            # dismiss intro if present (tap through up to 4 times, end of screen)
-            for i in 1 2 3 4; do adb shell input tap 950 1750; sleep 1; adb exec-out screencap -p > shots/02_intro_$i.png; done
-            # skip lock setup: app shows lock screen; capture as-is
-            adb exec-out screencap -p > shots/03_after_intro.png
+            shot 10_rotated.png
+            adb shell settings put system user_rotation 0
       - name: Upload screenshots
         uses: actions/upload-artifact@v4
         with:
-          name: shots-${{ matrix.device }}-${{ matrix.locale }}-${{ matrix.orient }}
+          name: shots-${{ matrix.device }}-${{ matrix.locale }}
           path: shots/
