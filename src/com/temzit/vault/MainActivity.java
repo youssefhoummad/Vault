@@ -410,7 +410,8 @@ public class MainActivity extends Activity {
             else if (left == 0) { s = getString(R.string.chip_today); bgc = ui.errCont; fgc = ui.onErrCont; }
             else if (left <= 30) { s = L.expiresIn(this, left); bgc = ui.warnBg; fgc = ui.warnFg; }
             else { s = getString(R.string.chip_valid, d.expiry); bgc = ui.okBg; fgc = ui.okFg; }
-            TextView chip = ui.tv(s + "  ·  " + d.expiry, 12, fgc, true);
+            // chip_valid already carries the date; only the expired/expiring texts need it appended
+            TextView chip = ui.tv(left > 30 ? s : s + "  ·  " + d.expiry, 12, fgc, true);
             chip.setBackground(ui.round(bgc, 10));
             chip.setPadding(ui.dp(10), ui.dp(3), ui.dp(10), ui.dp(3));
             col.addView(chip, ui.lpm(-2, -2, 0, 8, 0, 0));
