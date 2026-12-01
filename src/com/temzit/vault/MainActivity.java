@@ -73,15 +73,16 @@ public class MainActivity extends Activity {
         subtitle = ui.tv("", 15, ui.sub, false);
         titles.addView(subtitle);
         head.addView(titles, new LinearLayout.LayoutParams(0, -2, 1));
-        // connected pair at the top: search is fully round on its outer side,
-        // the menu mirrors it; small gap between them, like one button group.
-        // "outer" flips with the layout direction (start side in both RTL and LTR).
+        // connected pair at the top: each button is fully round on its OUTER side
+        // (search: end side; menu: start side), flat where they meet.
         boolean rtl = L.rtl(this);
-        final FrameLayout searchBtn = ui.iconButtonPair("search", !rtl, new View.OnClickListener() {
+        final FrameLayout searchBtn = ui.iconButtonPair("search", rtl, new View.OnClickListener() {
             public void onClick(View v) { toggleSearch(); } });
+        searchBtn.setContentDescription(getString(R.string.desc_search));
         head.addView(searchBtn, ui.lpmRel(ui.dp(52), ui.dp(52), 8, 0, 3, 0));
-        final FrameLayout menu = ui.iconButtonPair("more_vert", rtl, new View.OnClickListener() {
+        final FrameLayout menu = ui.iconButtonPair("more_vert", !rtl, new View.OnClickListener() {
             public void onClick(View v) { showMenu(v); } });
+        menu.setContentDescription(getString(R.string.desc_menu));
         head.addView(menu, new LinearLayout.LayoutParams(ui.dp(52), ui.dp(52)));
         main.addView(head);
 
@@ -140,6 +141,7 @@ public class MainActivity extends Activity {
     }
 
     int shownTheme = -1;
+    int shownLang = -1;
     @Override protected void attachBaseContext(android.content.Context b) { super.attachBaseContext(Ui.wrap(b)); }
     @Override protected void onStart() { super.onStart(); Lock.onStart(this); }
     @Override protected void onStop() { super.onStop(); Lock.onStop(this); }
@@ -149,6 +151,9 @@ public class MainActivity extends Activity {
         int t = Store.themeMode(this);
         if (shownTheme != -1 && shownTheme != t) { shownTheme = t; recreate(); return; }
         shownTheme = t;
+        int lg = Store.langMode(this);
+        if (shownLang != -1 && shownLang != lg) { shownLang = lg; recreate(); return; }
+        shownLang = lg;
         refresh(false);
     }
 

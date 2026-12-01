@@ -100,6 +100,13 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="language">App language</string>
+    <string name="lang_system">System</string>
+    <string name="lang_ar">العربية</string>
+    <string name="lang_en">English</string>
+    <string name="desc_search">Search</string>
+    <string name="desc_menu">Menu</string>
+    <string name="desc_edit">Edit</string>
     <string name="lock_section">App lock</string>
     <string name="lock_on">🔒  Lock is on</string>
     <string name="lock_off">🔓  Lock is off</string>

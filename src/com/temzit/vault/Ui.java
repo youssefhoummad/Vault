@@ -109,9 +109,11 @@ public class Ui {
 
     public static Context wrap(Context base) {
         int m = Store.themeMode(base);
-        if (m == 0) return base;
+        int lang = Store.langMode(base);
+        if (m == 0 && lang == 0) return base;
         Configuration c = new Configuration(base.getResources().getConfiguration());
-        c.uiMode = (c.uiMode & ~Configuration.UI_MODE_NIGHT_MASK) | (m == 2 ? Configuration.UI_MODE_NIGHT_YES : Configuration.UI_MODE_NIGHT_NO);
+        if (m != 0) c.uiMode = (c.uiMode & ~Configuration.UI_MODE_NIGHT_MASK) | (m == 2 ? Configuration.UI_MODE_NIGHT_YES : Configuration.UI_MODE_NIGHT_NO);
+        if (lang != 0) c.setLocale(new java.util.Locale(lang == 1 ? "ar" : "en"));
         return base.createConfigurationContext(c);
     }
 

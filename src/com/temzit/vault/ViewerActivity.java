@@ -82,6 +82,7 @@ public class ViewerActivity extends Activity {
         titleTv.setPadding(ui.dp(8), 0, ui.dp(8), 0);
         bar.addView(titleTv, new LinearLayout.LayoutParams(0, -2, 1));
         FrameLayout edit = ui.iconButton("edit", 0x33FFFFFF, Color.WHITE, new View.OnClickListener() { public void onClick(View v) { edit(); } });
+        edit.setContentDescription(getString(R.string.desc_edit));
         bar.addView(edit, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         root.addView(bar, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
 
@@ -92,6 +93,7 @@ public class ViewerActivity extends Activity {
         shareFab.addView(ui.icon("ios_share", ui.onTerCont, 26), new FrameLayout.LayoutParams(ui.dp(26), ui.dp(26), Gravity.CENTER));
         ui.morph(shareFab, fg, 32, 22);
         shareFab.setElevation(ui.dp(6));
+        shareFab.setContentDescription(getString(R.string.share));
         shareFab.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { shareMenu(); } });
         FrameLayout.LayoutParams sp = new FrameLayout.LayoutParams(ui.dp(64), ui.dp(64), Gravity.BOTTOM | Gravity.END);
         sp.setMargins(ui.dp(20), 0, ui.dp(20), ui.dp(28));

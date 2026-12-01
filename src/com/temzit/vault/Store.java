@@ -117,6 +117,8 @@ public class Store {
         } catch (Exception e) { }
     }
     public static int themeMode(Context c) { return sp(c).getInt("theme", 0); }
+    /** 0 = system, 1 = Arabic, 2 = English. */
+    public static int langMode(Context c) { return sp(c).getInt("lang", 0); }
 
     static File dir(Context c) {
         File f = new File(c.getFilesDir(), "docs");

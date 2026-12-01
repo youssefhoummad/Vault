@@ -85,6 +85,34 @@ public class SettingsActivity extends Activity {
         box.addView(row);
         ui.enter(row, 0);
 
+        // language: same connected group; switching recreates into the new locale
+        box.addView(header(getString(R.string.language)));
+        final int curLang = Store.langMode(this);
+        String[] lnames = {getString(R.string.lang_system), getString(R.string.lang_ar), getString(R.string.lang_en)};
+        LinearLayout lrow = new LinearLayout(this);
+        lrow.setOrientation(LinearLayout.HORIZONTAL);
+        for (int i = 0; i < 3; i++) {
+            final int mode = i;
+            final boolean sel = i == curLang;
+            TextView c = ui.tv(lnames[i], 15, sel ? ui.onPrimary : ui.onSecCont, true);
+            c.setGravity(Gravity.CENTER);
+            c.setMinHeight(ui.dp(56));
+            c.setPadding(ui.dp(6), ui.dp(12), ui.dp(6), ui.dp(12));
+            android.graphics.drawable.GradientDrawable g = ui.round(sel ? ui.primary : ui.secCont, sel ? 28 : 10);
+            c.setBackground(g);
+            ui.morph(c, g, sel ? 28 : 10, 12);
+            c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                if (mode == Store.langMode(SettingsActivity.this)) return;
+                Store.sp(SettingsActivity.this).edit().putInt("lang", mode).apply();
+                recreate();
+            } });
+            LinearLayout.LayoutParams lp = ui.lpm(0, -2, i == 0 ? 0 : 2, 0, i == 2 ? 0 : 2, 0);
+            lp.weight = 1;
+            lrow.addView(c, lp);
+        }
+        box.addView(lrow);
+        ui.enter(lrow, 0);
+
         // app lock
         box.addView(header(getString(R.string.lock_section)));
         final boolean lockOn = Lock.enabled(this);

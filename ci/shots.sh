@@ -47,6 +47,25 @@ tap_label 'تاريخ الانتهاء|Expiry'; shot 07_tab_expiry.png
 tap_label 'حسب النوع|By type'; shot 08_tab_type.png
 # open first document card (title is stored Arabic in both locales)
 tap_label 'بطاقة التعريف الوطنية'; sleep 3; focus; shot 09_viewer.png
+# viewer top bar (close/edit): tap the center to show the overlay
+WH=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | head -1); W=${WH%x*}; H=${WH#*x}
+echo "display ${W}x${H}"
+adb shell input tap $((W/2)) $((H/2)); sleep 2; shot 09b_viewer_bar.png
+# redact screen header (close/undo): share menu -> share with redaction
+tap_label 'مشاركة|Share'; sleep 2
+tap_label 'حجب أجزاء|with redaction'; sleep 3; focus; shot 09c_redact.png
+adb shell input keyevent KEYCODE_BACK; sleep 2
+adb shell input keyevent KEYCODE_BACK; sleep 2
+# search bar (close icon)
+tap_label 'بحث|Search'; sleep 2; shot 10_search.png
+# overflow menu, then settings (back arrow, theme row, language row)
+tap_label 'القائمة|Menu'; sleep 2; shot 11_menu.png
+tap_label 'الإعدادات|Settings'; sleep 3; focus; shot 12_settings.png
+# language switch end to end: English, then Arabic, then back to System
+# (button labels are locale-independent by design; 'System' appears twice, #1 is the language row)
+tap_label 'English'; sleep 3; focus; shot 13_lang_english.png
+tap_label 'العربية'; sleep 3; focus; shot 14_lang_arabic.png
+tap_label 'النظام|System#1'; sleep 3; focus; shot 15_lang_system.png
 adb shell input keyevent KEYCODE_BACK; sleep 2
 # rotation: phones must stay portrait (app locks); tablets rotate
 adb shell settings put system accelerometer_rotation 0
@@ -55,5 +74,5 @@ sleep 3
 adb shell monkey -p com.temzit.vault -c android.intent.category.LAUNCHER 1
 sleep 4
 focus
-shot 10_rotated.png
+shot 16_rotated.png
 adb shell settings put system user_rotation 0

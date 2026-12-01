@@ -100,6 +100,13 @@
     <string name="theme_system">النظام</string>
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
+    <string name="language">لغة التطبيق</string>
+    <string name="lang_system">النظام</string>
+    <string name="lang_ar">العربية</string>
+    <string name="lang_en">English</string>
+    <string name="desc_search">بحث</string>
+    <string name="desc_menu">القائمة</string>
+    <string name="desc_edit">تعديل</string>
     <string name="lock_section">قفل التطبيق</string>
     <string name="lock_on">🔒  القفل مفعل</string>
     <string name="lock_off">🔓  القفل غير مفعل</string>
