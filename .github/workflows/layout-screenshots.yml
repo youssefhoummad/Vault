@@ -67,9 +67,9 @@ jobs:
           open('seed/doc2.pdf','wb').write(out)
           now=int(time.time()*1000)
           docs=[
-            {"id":"seed1","title":"بطاقة التعريف الوطنية","type":"هوية","owner":"يوسف","file":"doc1.png","mime":"image/png","expiry":"2026-12-10","added":now},
-            {"id":"seed2","title":"عقد العمل","type":"هوية","owner":"يوسف","file":"doc2.pdf","mime":"application/pdf","expiry":"2027-06-01","added":now},
-            {"id":"seed3","title":"رخصة السياقة","type":"هوية","owner":"يوسف","file":"doc1.png","mime":"image/png","expiry":"2026-11-01","added":now},
+            {"id":"seed1","title":"بطاقة التعريف الوطنية","type":"هوية","owner":"محمد","file":"doc1.png","mime":"image/png","expiry":"2026-12-10","added":now},
+            {"id":"seed2","title":"عقد العمل","type":"هوية","owner":"محمد","file":"doc2.pdf","mime":"application/pdf","expiry":"2027-06-01","added":now},
+            {"id":"seed3","title":"رخصة السياقة","type":"هوية","owner":"محمد","file":"doc1.png","mime":"image/png","expiry":"2026-11-01","added":now},
             {"id":"seed4","title":"وصفة طبية","type":"صحة","owner":"","file":"doc1.png","mime":"image/png","expiry":"","added":now}
           ]
           json.dump(docs, open('seed/index.json','w'), ensure_ascii=False)
