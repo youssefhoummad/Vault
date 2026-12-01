@@ -133,7 +133,7 @@ public class RedactActivity extends Activity {
         bottom.addView(actions, new LinearLayout.LayoutParams(-1, -2));
         root.addView(bottom, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
 
-        setContentView(root); Ui.applyLangDir(this);
+        setContentView(root); Ui.applyLangDir(this, root);
         updatePageTv();
         if (Build.VERSION.SDK_INT >= 30) {
             getWindow().setDecorFitsSystemWindows(false);

@@ -136,7 +136,7 @@ public class MainActivity extends Activity {
         if (L.tablet(this)) { navp.width = ui.dp(600); navp.gravity = Gravity.CENTER_HORIZONTAL; }
         main.addView(navBox, navp);
 
-        setContentView(root); Ui.applyLangDir(this);
+        setContentView(root); Ui.applyLangDir(this, root);
         // first run only: show the introduction; it can be reopened from Settings
         if (!IntroActivity.seen(this)) startActivity(new Intent(this, IntroActivity.class));
     }
