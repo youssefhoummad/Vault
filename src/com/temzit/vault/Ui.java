@@ -113,7 +113,11 @@ public class Ui {
         if (m == 0 && lang == 0) return base;
         Configuration c = new Configuration(base.getResources().getConfiguration());
         if (m != 0) c.uiMode = (c.uiMode & ~Configuration.UI_MODE_NIGHT_MASK) | (m == 2 ? Configuration.UI_MODE_NIGHT_YES : Configuration.UI_MODE_NIGHT_NO);
-        if (lang != 0) c.setLocale(new java.util.Locale(lang == 1 ? "ar" : "en"));
+        if (lang != 0) {
+            java.util.Locale loc = new java.util.Locale(lang == 1 ? "ar" : "en");
+            c.setLocale(loc);
+            c.setLayoutDirection(loc); // setLocale alone keeps the base direction
+        }
         return base.createConfigurationContext(c);
     }
 
