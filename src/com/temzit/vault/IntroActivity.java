@@ -46,7 +46,7 @@ public class IntroActivity extends Activity {
         main.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
         // tablet: keep the content a comfortable centered column in both orientations
         if (L.tablet(this)) main.setGravity(Gravity.CENTER_HORIZONTAL);
-        setContentView(main);
+        setContentView(main); Ui.applyLangDir(this);
 
         // top row: skip on the inner side
         LinearLayout top = new LinearLayout(this);

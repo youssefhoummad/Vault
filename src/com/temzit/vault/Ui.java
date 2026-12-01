@@ -107,6 +107,13 @@ public class Ui {
         return p;
     }
 
+    /** With a language override active, force the window direction: an override Configuration
+        changes resources (strings) but the view tree keeps the base direction otherwise. */
+    public static void applyLangDir(android.app.Activity a) {
+        int lang = Store.langMode(a);
+        if (lang != 0) a.getWindow().getDecorView().setLayoutDirection(lang == 1 ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+    }
+
     public static Context wrap(Context base) {
         int m = Store.themeMode(base);
         int lang = Store.langMode(base);
@@ -308,6 +315,10 @@ public class Ui {
     }
 
     public void styleDialog(AlertDialog dlg) {
-        if (dlg.getWindow() != null) dlg.getWindow().setBackgroundDrawable(round(cardHigh, 28));
+        if (dlg.getWindow() != null) {
+            dlg.getWindow().setBackgroundDrawable(round(cardHigh, 28));
+            int lang = Store.langMode(ctx);
+            if (lang != 0) dlg.getWindow().getDecorView().setLayoutDirection(lang == 1 ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+        }
     }
 }

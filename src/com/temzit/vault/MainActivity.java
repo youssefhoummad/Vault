@@ -55,7 +55,8 @@ public class MainActivity extends Activity {
 
         root = new FrameLayout(this);
         root.setBackgroundColor(ui.bg);
-        root.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        int langDir = Store.langMode(this);
+        root.setLayoutDirection(langDir == 0 ? View.LAYOUT_DIRECTION_LOCALE : (langDir == 1 ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR));
 
         LinearLayout main = new LinearLayout(this);
         main.setOrientation(LinearLayout.VERTICAL);
@@ -135,7 +136,7 @@ public class MainActivity extends Activity {
         if (L.tablet(this)) { navp.width = ui.dp(600); navp.gravity = Gravity.CENTER_HORIZONTAL; }
         main.addView(navBox, navp);
 
-        setContentView(root);
+        setContentView(root); Ui.applyLangDir(this);
         // first run only: show the introduction; it can be reopened from Settings
         if (!IntroActivity.seen(this)) startActivity(new Intent(this, IntroActivity.class));
     }

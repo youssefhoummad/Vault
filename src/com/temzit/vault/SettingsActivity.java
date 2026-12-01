@@ -40,7 +40,7 @@ public class SettingsActivity extends Activity {
         FrameLayout.LayoutParams bp = new FrameLayout.LayoutParams(-1, -2);
         if (L.tablet(this)) { bp.width = ui.dp(640); bp.gravity = Gravity.CENTER_HORIZONTAL; }
         sv.addView(box, bp);
-        setContentView(sv);
+        setContentView(sv); Ui.applyLangDir(this);
         build();
     }
 

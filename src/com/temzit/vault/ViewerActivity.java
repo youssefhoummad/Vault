@@ -98,7 +98,7 @@ public class ViewerActivity extends Activity {
         FrameLayout.LayoutParams sp = new FrameLayout.LayoutParams(ui.dp(64), ui.dp(64), Gravity.BOTTOM | Gravity.END);
         sp.setMargins(ui.dp(20), 0, ui.dp(20), ui.dp(28));
         root.addView(shareFab, sp);
-        setContentView(root);
+        setContentView(root); Ui.applyLangDir(this);
         setOverlay(false);
     }
 

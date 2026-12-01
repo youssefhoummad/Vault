@@ -48,7 +48,7 @@ public class LockActivity extends Activity {
         FrameLayout.LayoutParams bp = new FrameLayout.LayoutParams(-1, -1);
         if (L.tablet(this)) bp.width = ui.dp(440);
         sv.addView(box, bp);
-        setContentView(sv);
+        setContentView(sv); Ui.applyLangDir(this);
 
         TextView lock = ui.tv("🔒", 44, ui.text, false);
         lock.setGravity(Gravity.CENTER);
