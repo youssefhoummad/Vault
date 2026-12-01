@@ -27,6 +27,11 @@ adb shell mkdir -p /data/data/com.temzit.vault/files/docs
 adb push seed/index.json /data/data/com.temzit.vault/files/index.json
 adb push seed/doc1.png /data/data/com.temzit.vault/files/docs/doc1.png
 adb push seed/doc2.pdf /data/data/com.temzit.vault/files/docs/doc2.pdf
+# pushed files are root-owned with wrong SELinux label; hand them to the app uid or the app cannot read them
+UG=$(adb shell stat -c '%u:%g' /data/data/com.temzit.vault | tr -d '\r')
+adb shell chown -R "$UG" /data/data/com.temzit.vault/files
+adb shell restorecon -R /data/data/com.temzit.vault/files
+adb shell ls -la /data/data/com.temzit.vault/files /data/data/com.temzit.vault/files/docs
 # intro: 4 pages
 adb shell monkey -p com.temzit.vault -c android.intent.category.LAUNCHER 1
 sleep 5
