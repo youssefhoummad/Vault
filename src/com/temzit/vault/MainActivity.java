@@ -56,7 +56,7 @@ public class MainActivity extends Activity {
         root = new FrameLayout(this);
         root.setBackgroundColor(ui.bg);
         int langDir = Store.langMode(this);
-        root.setLayoutDirection(langDir == 0 ? View.LAYOUT_DIRECTION_LOCALE : (langDir == 1 ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR));
+        root.setLayoutDirection(langDir == 0 ? Ui.dirOf(this) : (langDir == 1 ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR));
 
         LinearLayout main = new LinearLayout(this);
         main.setOrientation(LinearLayout.VERTICAL);
@@ -525,7 +525,7 @@ public class MainActivity extends Activity {
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL);
         l.setPadding(ui.dp(24), ui.dp(8), ui.dp(24), 0);
-        l.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        l.setLayoutDirection(Ui.dirOf(this));
         final EditText p1 = new EditText(this), p2 = new EditText(this);
         p1.setHint(getString(R.string.password)); p2.setHint(getString(R.string.password_again));
         p1.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);

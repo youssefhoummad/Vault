@@ -67,7 +67,7 @@ public class RedactActivity extends Activity {
         getWindow().setNavigationBarColor(Color.BLACK);
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
-        root.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        root.setLayoutDirection(Ui.dirOf(this));
         rv = new RView(this, bm, pageRects.get(0));
         root.addView(rv, new FrameLayout.LayoutParams(-1, -1));
 

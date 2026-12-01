@@ -56,7 +56,7 @@ public class ViewerActivity extends Activity {
         getWindow().setNavigationBarColor(Color.BLACK);
         final FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
-        root.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        root.setLayoutDirection(Ui.dirOf(this));
 
         View content = null;
         try {

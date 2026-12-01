@@ -43,7 +43,7 @@ public class IntroActivity extends Activity {
         LinearLayout main = new LinearLayout(this);
         main.setOrientation(LinearLayout.VERTICAL);
         main.setBackgroundColor(ui.bg);
-        main.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        main.setLayoutDirection(Ui.dirOf(this));
         // tablet: keep the content a comfortable centered column in both orientations
         if (L.tablet(this)) main.setGravity(Gravity.CENTER_HORIZONTAL);
         setContentView(main); Ui.applyLangDir(this, main);

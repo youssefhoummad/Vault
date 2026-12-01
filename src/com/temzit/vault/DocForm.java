@@ -32,9 +32,9 @@ public class DocForm {
         LinearLayout root = new LinearLayout(a);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(ui.dp(24), ui.dp(8), ui.dp(24), ui.dp(0));
-        root.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        root.setLayoutDirection(Ui.dirOf(a));
         ScrollView sv = new ScrollView(a);
-        sv.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        sv.setLayoutDirection(Ui.dirOf(a));
         sv.addView(root);
 
         root.addView(label(a, ui, a.getString(R.string.form_name)));

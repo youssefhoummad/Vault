@@ -109,6 +109,12 @@ public class Ui {
 
     /** With a language override active, force the window direction: an override Configuration
         changes resources (strings) but the view tree keeps the base direction otherwise. */
+    /** Resolved layout direction: explicit when a language override is active, else the locale's. */
+    public static int dirOf(Context c) {
+        int lang = Store.langMode(c);
+        return lang == 0 ? View.LAYOUT_DIRECTION_LOCALE : (lang == 1 ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+    }
+
     public static void applyLangDir(android.app.Activity a, View root) {
         int lang = Store.langMode(a);
         if (lang == 0) return;
@@ -212,7 +218,8 @@ public class Ui {
         t.setTextSize(sp);
         t.setTextColor(color);
         if (bold) t.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        t.setTextDirection(View.TEXT_DIRECTION_LOCALE);
+        int ld = Store.langMode(ctx);
+        t.setTextDirection(ld == 0 ? View.TEXT_DIRECTION_LOCALE : (ld == 1 ? View.TEXT_DIRECTION_RTL : View.TEXT_DIRECTION_LTR));
         return t;
     }
 

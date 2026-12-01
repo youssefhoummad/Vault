@@ -12,6 +12,8 @@ public class L {
     }
 
     public static boolean rtl(Context c) {
+        int lang = Store.langMode(c);
+        if (lang != 0) return lang == 1; // override: the configuration's direction bits stay the phone's
         return c.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
     }
 

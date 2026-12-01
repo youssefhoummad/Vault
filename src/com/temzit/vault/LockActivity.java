@@ -40,7 +40,7 @@ public class LockActivity extends Activity {
         ScrollView sv = new ScrollView(this);
         sv.setBackgroundColor(ui.bg);
         sv.setFillViewport(true);
-        sv.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        sv.setLayoutDirection(Ui.dirOf(this));
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setGravity(Gravity.CENTER);

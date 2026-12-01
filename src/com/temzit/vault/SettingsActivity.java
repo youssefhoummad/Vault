@@ -32,7 +32,7 @@ public class SettingsActivity extends Activity {
         getWindow().getDecorView().setSystemUiVisibility(fl);
         ScrollView sv = new ScrollView(this);
         sv.setBackgroundColor(ui.bg);
-        sv.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        sv.setLayoutDirection(Ui.dirOf(this));
         box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(ui.dp(20), ui.dp(16), ui.dp(20), ui.dp(40));
@@ -220,7 +220,7 @@ public class SettingsActivity extends Activity {
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL);
         l.setPadding(ui.dp(24), ui.dp(8), ui.dp(24), 0);
-        l.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        l.setLayoutDirection(Ui.dirOf(this));
         final EditText name = new EditText(this);
         name.setHint(getString(R.string.type_name_hint));
         name.setSingleLine(true);
@@ -292,7 +292,7 @@ public class SettingsActivity extends Activity {
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL);
         l.setPadding(ui.dp(24), ui.dp(8), ui.dp(24), 0);
-        l.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        l.setLayoutDirection(Ui.dirOf(this));
         final EditText cur = new EditText(this), p1 = new EditText(this), p2 = new EditText(this);
         cur.setHint(getString(R.string.current_pw)); p1.setHint(getString(R.string.new_pw)); p2.setHint(getString(R.string.password_again));
         for (EditText e : new EditText[]{cur, p1, p2}) e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
