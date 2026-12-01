@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">خزنة</string>
+
+    <!-- main -->
+    <string name="search_hint">Search by name, person or type</string>
+    <string name="tab_type">By type</string>
+    <string name="tab_people">By person</string>
+    <string name="tab_expiry">Expiry</string>
+    <string name="add">Add</string>
+    <string name="no_documents">No documents</string>
+    <string name="grp_expired">Expired</string>
+    <string name="grp_30">Expires within 30 days</string>
+    <string name="grp_90">Expires within 90 days</string>
+    <string name="grp_later">Later</string>
+    <string name="empty_expiry_t">No documents have an expiry date</string>
+    <string name="empty_expiry_b">Set the date when adding or editing a document.</string>
+    <string name="empty_docs_t">No documents yet</string>
+    <string name="empty_docs_b">Tap "Add document" to import an image or a PDF file.</string>
+    <string name="empty_search_t">No results</string>
+    <string name="empty_search_b">Try different words.</string>
+    <string name="search_results">Search results (%1$d)</string>
+    <string name="alert_sub">Expired or expiring within 30 days</string>
+    <string name="chip_today">Expires today</string>
+    <string name="chip_valid">Valid until %1$s</string>
+    <string name="copying_file">Copying file…</string>
+    <string name="copying_files">Copying files…</string>
+    <string name="bad_file">Unsupported file (images and PDF files only)</string>
+    <string name="replace_note">New file selected. It replaces the current file, which is deleted when you tap "Save".</string>
+    <string name="save_fail">Could not save: %1$s</string>
+    <string name="menu_export">Export encrypted backup</string>
+    <string name="menu_import">Import backup</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_about">About</string>
+    <string name="about_msg">Version %1$s\n\nAll documents stay on this phone only, and the app does not have internet permission.\n\nIf you delete the app or its data, your documents are lost, so export an encrypted backup from time to time and keep it somewhere safe.\n\nExports are encrypted with AES-256 and your own password. If you forget it, there is no way to recover the backup.</string>
+    <string name="ok">OK</string>
+    <string name="password">Password</string>
+    <string name="password_again">Re-enter the password</string>
+    <string name="cont">Continue</string>
+    <string name="cancel">Cancel</string>
+    <string name="pw_short">Password must be at least 6 characters</string>
+    <string name="pw_mismatch">Passwords do not match</string>
+    <string name="pw_wrong">Wrong password</string>
+    <string name="app_pw_title">App password (same as the export password)</string>
+    <string name="export_pw_title">Export password</string>
+    <string name="import_pw_title">Backup password (the one it was exported with)</string>
+    <string name="no_docs_export">No documents to export</string>
+    <string name="exporting">Exporting and encrypting…</string>
+    <string name="export_fail">Export failed: %1$s</string>
+    <string name="importing">Decrypting and importing…</string>
+    <string name="import_bad_pw">Wrong password or the file is not a Khazna backup</string>
+    <string name="import_bad_file">The file is invalid or incomplete</string>
+
+    <!-- viewer + redact -->
+    <string name="doc_not_found">Document not found</string>
+    <string name="open_fail">Could not open this file</string>
+    <string name="share_pdf">Share as PDF</string>
+    <string name="share_images">Share as images</string>
+    <string name="share_image">Share as image</string>
+    <string name="share_redact">Share with redaction</string>
+    <string name="share_doc">Share document</string>
+    <string name="preparing_file">Preparing file…</string>
+    <string name="preparing_image">Preparing image…</string>
+    <string name="preparing_pages">Preparing pages…</string>
+    <string name="share_fail">Could not share</string>
+    <string name="redact_title">Redact parts of the image</string>
+    <string name="redact_hint">Drag your finger to draw a black box over sensitive information</string>
+    <string name="clear_all">Clear all</string>
+    <string name="share">Share</string>
+    <string name="redact_need_one">Draw at least one box over what you want to hide</string>
+    <string name="share_redacted">Share redacted copy</string>
+    <string name="redacted_suffix">redacted</string>
+
+    <!-- document form -->
+    <string name="form_name">Document name</string>
+    <string name="form_type">Type</string>
+    <string name="form_new_type_hint">New type name</string>
+    <string name="form_owner">Document owner</string>
+    <string name="form_owner_hint">Person\'s name (e.g. Youssef)</string>
+    <string name="form_expiry">Expiry date (optional)</string>
+    <string name="form_no_date">No expiry date (tap to choose)</string>
+    <string name="form_tap_change">(tap to change)</string>
+    <string name="form_clear_date">Remove expiry date</string>
+    <string name="form_file">File</string>
+    <string name="form_replace">Replace file (image or PDF)</string>
+    <string name="form_new">New document</string>
+    <string name="form_edit">Edit document</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="enter_name">Enter the document name</string>
+    <string name="enter_type">Enter the type name</string>
+    <string name="enter_owner">Enter the document owner\'s name</string>
+    <string name="delete_confirm">Delete this document permanently?</string>
+    <string name="new_type">＋ New type…</string>
+    <string name="new_owner">＋ New person…</string>
+
+    <!-- settings -->
+    <string name="settings">Settings</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="lock_section">App lock</string>
+    <string name="lock_on">🔒  Lock is on</string>
+    <string name="lock_off">🔓  Lock is off</string>
+    <string name="lock_on_desc">The password is the same as the encrypted-export password.</string>
+    <string name="lock_off_desc">Turn on the lock to be asked for the password when opening the app. The same password encrypts exported backups.</string>
+    <string name="lock_enable">Enable lock with a password</string>
+    <string name="bio_switch">Unlock with fingerprint</string>
+    <string name="lock_change">Change password</string>
+    <string name="lock_disable">Disable lock</string>
+    <string name="types_section">Document types</string>
+    <string name="type_in_use">This type is used by documents; change those documents\' type first</string>
+    <string name="add_type">＋  Add new type</string>
+    <string name="type_hint">Tap a type to change its emoji and background color.</string>
+    <string name="about_section">About</string>
+    <string name="tour">App tour</string>
+    <string name="type_name_hint">Type name</string>
+    <string name="emoji_hint">Emoji (e.g. ✈️)</string>
+    <string name="bg_color">Background color</string>
+    <string name="default_color">Default color</string>
+    <string name="new_type_title">New type</string>
+    <string name="edit_type_title">Edit type</string>
+    <string name="enter_emoji">Enter a single emoji</string>
+    <string name="bio_confirm">Confirm fingerprint</string>
+    <string name="bio_unavailable">Fingerprint is not available on this phone</string>
+    <string name="current_pw">Current password</string>
+    <string name="new_pw">New password (at least 6 characters)</string>
+    <string name="pw_warning">Warning: if you forget the password there is no way to recover it. The only fix is deleting the app (your documents will be lost) and importing an exported backup, which needs the password it was exported with.</string>
+    <string name="enable_lock">Enable lock</string>
+    <string name="confirm">Confirm</string>
+    <string name="wait_retry">Wait a moment before trying again</string>
+    <string name="current_pw_wrong">Current password is wrong</string>
+    <string name="lock_enabled">Lock enabled</string>
+    <string name="pw_changed">Password changed</string>
+
+    <!-- introduction -->
+    <string name="skip">Skip</string>
+    <string name="next">Next</string>
+    <string name="get_started">Get started</string>
+    <string name="intro_t1">A vault for your documents</string>
+    <string name="intro_b1">Keep photos of your documents and PDF files in one place on your phone: ID card, driving license, contracts, prescriptions and more.</string>
+    <string name="intro_t2">Easy organization</string>
+    <string name="intro_b2">Sort your documents by type or by person, add your own types, and search by name, person or type to reach any document in seconds.</string>
+    <string name="intro_t3">A reminder before expiry</string>
+    <string name="intro_b3">Add an expiry date to any document and a reminder appears on the home page thirty days before it expires, so you renew it in time.</string>
+    <string name="intro_t4">Complete privacy</string>
+    <string name="intro_b4">Your documents stay on this phone only, since the app cannot access the internet at all. You can lock it with a password and your fingerprint, and export an encrypted backup to keep wherever you want.</string>
+
+    <!-- lock screen -->
+    <string name="locked_msg">The app is locked. Enter the password or use your fingerprint</string>
+    <string name="unlock">Unlock</string>
+    <string name="use_bio">👆  Use fingerprint</string>
+    <string name="too_many">Too many wrong attempts. Wait %1$d seconds</string>
+    <string name="unlock_title">Unlock Khazna</string>
+    <string name="use_password">Use password</string>
+    <string name="bio_fail">Could not use fingerprint, use the password</string>
+
+    <!-- built-in document types (display names; the stored value stays Arabic) -->
+    <string name="type_identity">ID</string>
+    <string name="type_work">Work</string>
+    <string name="type_car">Car</string>
+    <string name="type_home">Home</string>
+    <string name="type_health">Health</string>
+    <string name="type_education">Education</string>
+    <string name="type_finance">Finance</string>
+    <string name="type_other">Other</string>
+</resources>

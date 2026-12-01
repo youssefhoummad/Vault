@@ -1,0 +1,10 @@
+*.jks
+*.keystore
+*.apk
+*.idsig
+key.properties
+*.pem
+build/
+gen/
+out/
+local.properties

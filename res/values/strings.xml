@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">خزنة</string>
+
+    <!-- main -->
+    <string name="search_hint">ابحث بالاسم أو الشخص أو النوع</string>
+    <string name="tab_type">حسب النوع</string>
+    <string name="tab_people">حسب الأشخاص</string>
+    <string name="tab_expiry">تاريخ الانتهاء</string>
+    <string name="add">إضافة</string>
+    <string name="no_documents">لا توجد وثائق</string>
+    <string name="grp_expired">منتهية الصلاحية</string>
+    <string name="grp_30">تنتهي خلال 30 يوما</string>
+    <string name="grp_90">تنتهي خلال 90 يوما</string>
+    <string name="grp_later">لاحقا</string>
+    <string name="empty_expiry_t">لا توجد وثائق لها تاريخ صلاحية</string>
+    <string name="empty_expiry_b">حدد التاريخ عند إضافة الوثيقة أو تعديلها.</string>
+    <string name="empty_docs_t">لا توجد وثائق بعد</string>
+    <string name="empty_docs_b">اضغط على «إضافة وثيقة» لاستيراد صورة أو ملف PDF.</string>
+    <string name="empty_search_t">لا توجد نتائج</string>
+    <string name="empty_search_b">جرّب كلمات أخرى.</string>
+    <string name="search_results">نتائج البحث (%1$d)</string>
+    <string name="alert_sub">منتهية الصلاحية أو ستنتهي خلال 30 يومًا</string>
+    <string name="chip_today">تنتهي اليوم</string>
+    <string name="chip_valid">صالحة حتى %1$s</string>
+    <string name="copying_file">جارٍ نسخ الملف…</string>
+    <string name="copying_files">جاري نسخ الملفات…</string>
+    <string name="bad_file">ملف غير مقبول (الصور وملفات PDF فقط)</string>
+    <string name="replace_note">تم اختيار ملف جديد. يُستبدل الملف الحالي ويُحذف عند الضغط على «حفظ».</string>
+    <string name="save_fail">تعذر الحفظ: %1$s</string>
+    <string name="menu_export">تصدير نسخة مشفرة</string>
+    <string name="menu_import">استيراد نسخة</string>
+    <string name="menu_settings">الإعدادات</string>
+    <string name="menu_about">حول التطبيق</string>
+    <string name="about_msg">الإصدار %1$s\n\nتبقى كل الوثائق على هذا الهاتف فقط، والتطبيق لا يملك إذن الإنترنت.\n\nإذا حذفت التطبيق أو حذفت بياناته فستضيع الوثائق، لذلك صدّر نسخة مشفرة من حين لآخر واحفظها في مكان آمن.\n\nالتصدير مشفر بخوارزمية AES-256 وبكلمة السر الخاصة بك. إذا نسيتها فلا توجد طريقة لاسترجاع النسخة.</string>
+    <string name="ok">حسنًا</string>
+    <string name="password">كلمة السر</string>
+    <string name="password_again">أعد كتابة كلمة السر</string>
+    <string name="cont">متابعة</string>
+    <string name="cancel">إلغاء</string>
+    <string name="pw_short">يجب أن تتكون كلمة السر من 6 أحرف على الأقل</string>
+    <string name="pw_mismatch">كلمتا السر غير متطابقتين</string>
+    <string name="pw_wrong">كلمة السر غير صحيحة</string>
+    <string name="app_pw_title">كلمة سر التطبيق (هي نفسها كلمة سر التصدير)</string>
+    <string name="export_pw_title">كلمة سر التصدير</string>
+    <string name="import_pw_title">كلمة سر النسخة (التي صُدّرت بها)</string>
+    <string name="no_docs_export">لا توجد وثائق للتصدير</string>
+    <string name="exporting">جاري التصدير والتشفير…</string>
+    <string name="export_fail">فشل التصدير: %1$s</string>
+    <string name="importing">جاري فك التشفير والاستيراد…</string>
+    <string name="import_bad_pw">كلمة السر غير صحيحة أو الملف ليس نسخة من خزنة</string>
+    <string name="import_bad_file">الملف غير صالح أو ناقص</string>
+
+    <!-- viewer + redact -->
+    <string name="doc_not_found">الوثيقة غير موجودة</string>
+    <string name="open_fail">تعذر فتح هذا الملف</string>
+    <string name="share_pdf">مشاركة كملف PDF</string>
+    <string name="share_images">مشاركة كصور</string>
+    <string name="share_image">مشاركة كصورة</string>
+    <string name="share_redact">مشاركة مع حجب أجزاء</string>
+    <string name="share_doc">مشاركة الوثيقة</string>
+    <string name="preparing_file">جاري تجهيز الملف…</string>
+    <string name="preparing_image">جاري تجهيز الصورة…</string>
+    <string name="preparing_pages">جاري تجهيز الصفحات…</string>
+    <string name="share_fail">تعذرت المشاركة</string>
+    <string name="redact_title">حجب أجزاء من الصورة</string>
+    <string name="redact_hint">اسحب بإصبعك لرسم مستطيل أسود فوق المعلومات الحساسة</string>
+    <string name="clear_all">مسح الكل</string>
+    <string name="share">مشاركة</string>
+    <string name="redact_need_one">ارسم مستطيلًا واحدًا على الأقل فوق ما تريد حجبه</string>
+    <string name="share_redacted">مشاركة النسخة المحجوبة</string>
+    <string name="redacted_suffix">محجوبة</string>
+
+    <!-- document form -->
+    <string name="form_name">اسم الوثيقة</string>
+    <string name="form_type">النوع</string>
+    <string name="form_new_type_hint">اسم النوع الجديد</string>
+    <string name="form_owner">صاحب الوثيقة</string>
+    <string name="form_owner_hint">اسم الشخص (مثلًا: يوسف)</string>
+    <string name="form_expiry">تاريخ انتهاء الصلاحية (اختياري)</string>
+    <string name="form_no_date">بدون تاريخ صلاحية (اضغط للاختيار)</string>
+    <string name="form_tap_change">(اضغط للتغيير)</string>
+    <string name="form_clear_date">إزالة تاريخ الصلاحية</string>
+    <string name="form_file">الملف</string>
+    <string name="form_replace">استبدال الملف (صورة أو PDF)</string>
+    <string name="form_new">وثيقة جديدة</string>
+    <string name="form_edit">تعديل الوثيقة</string>
+    <string name="save">حفظ</string>
+    <string name="delete">حذف</string>
+    <string name="enter_name">اكتب اسم الوثيقة</string>
+    <string name="enter_type">اكتب اسم النوع</string>
+    <string name="enter_owner">اكتب اسم صاحب الوثيقة</string>
+    <string name="delete_confirm">هل تريد حذف هذه الوثيقة نهائيًا؟</string>
+    <string name="new_type">＋ نوع جديد…</string>
+    <string name="new_owner">＋ شخص جديد…</string>
+
+    <!-- settings -->
+    <string name="settings">الإعدادات</string>
+    <string name="appearance">مظهر التطبيق</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="lock_section">قفل التطبيق</string>
+    <string name="lock_on">🔒  القفل مفعل</string>
+    <string name="lock_off">🔓  القفل غير مفعل</string>
+    <string name="lock_on_desc">كلمة السر هي نفسها كلمة سر التصدير المشفر.</string>
+    <string name="lock_off_desc">فعّل القفل لتُطلب كلمة السر عند فتح التطبيق. وتُستخدم كلمة السر نفسها لتشفير النسخة المصدّرة.</string>
+    <string name="lock_enable">تفعيل القفل بكلمة سر</string>
+    <string name="bio_switch">الفتح بالبصمة</string>
+    <string name="lock_change">تغيير كلمة السر</string>
+    <string name="lock_disable">تعطيل القفل</string>
+    <string name="types_section">أنواع الوثائق</string>
+    <string name="type_in_use">هذا النوع مستخدم في وثائق، غيّر نوع تلك الوثائق أولًا</string>
+    <string name="add_type">＋  إضافة نوع جديد</string>
+    <string name="type_hint">اضغط على نوع لتغيير الرمز التعبيري ولون الخلفية الخاص به.</string>
+    <string name="about_section">حول التطبيق</string>
+    <string name="tour">جولة تعريفية بالتطبيق</string>
+    <string name="type_name_hint">اسم النوع</string>
+    <string name="emoji_hint">الرمز التعبيري (مثلًا ✈️)</string>
+    <string name="bg_color">لون الخلفية</string>
+    <string name="default_color">اللون الافتراضي</string>
+    <string name="new_type_title">نوع جديد</string>
+    <string name="edit_type_title">تعديل النوع</string>
+    <string name="enter_emoji">اكتب رمزًا تعبيريًا واحدًا</string>
+    <string name="bio_confirm">تأكيد البصمة</string>
+    <string name="bio_unavailable">البصمة غير متاحة على هذا الهاتف</string>
+    <string name="current_pw">كلمة السر الحالية</string>
+    <string name="new_pw">كلمة السر الجديدة (6 أحرف على الأقل)</string>
+    <string name="pw_warning">تنبيه: إذا نسيت كلمة السر فلا توجد أي طريقة لاسترجاعها. الحل الوحيد هو حذف التطبيق (وستضيع الوثائق) ثم استيراد نسخة مصدّرة، وتحتاج هذه النسخة إلى كلمة السر التي صُدّرت بها.</string>
+    <string name="enable_lock">تفعيل القفل</string>
+    <string name="confirm">تأكيد</string>
+    <string name="wait_retry">انتظر قليلًا قبل إعادة المحاولة</string>
+    <string name="current_pw_wrong">كلمة السر الحالية غير صحيحة</string>
+    <string name="lock_enabled">تم تفعيل القفل</string>
+    <string name="pw_changed">تم تغيير كلمة السر</string>
+
+    <!-- introduction -->
+    <string name="skip">تخطي</string>
+    <string name="next">التالي</string>
+    <string name="get_started">ابدأ الاستخدام</string>
+    <string name="intro_t1">خزنة لوثائقك</string>
+    <string name="intro_b1">احتفظ بصور وثائقك وملفات PDF كلها في مكان واحد على هاتفك: البطاقة، رخصة السياقة، العقود، الوصفات الطبية وغيرها.</string>
+    <string name="intro_t2">تنظيم سهل</string>
+    <string name="intro_b2">رتّب وثائقك حسب نوعها أو حسب صاحبها، وأضف أنواعًا خاصة بك، وابحث بالاسم أو الشخص أو النوع لتصل إلى أي وثيقة في ثوانٍ.</string>
+    <string name="intro_t3">تنبيه قبل الانتهاء</string>
+    <string name="intro_b3">أضف تاريخ الانتهاء لأي وثيقة، وسيظهر لك تنبيه في الصفحة الرئيسية قبل انتهائها بثلاثين يومًا حتى تجددها في الوقت المناسب.</string>
+    <string name="intro_t4">خصوصية كاملة</string>
+    <string name="intro_b4">كل وثائقك تبقى على هذا الهاتف فقط، فالتطبيق لا يتصل بالإنترنت أصلًا. ويمكنك قفله بكلمة سر وبصمة، وتصدير نسخة احتياطية مشفرة تحفظها حيث تريد.</string>
+
+    <!-- lock screen -->
+    <string name="locked_msg">التطبيق مقفول. أدخل كلمة السر أو استخدم البصمة</string>
+    <string name="unlock">فتح</string>
+    <string name="use_bio">👆  استخدام البصمة</string>
+    <string name="too_many">محاولات كثيرة غير صحيحة. انتظر %1$d ثانية</string>
+    <string name="unlock_title">فتح خزنة</string>
+    <string name="use_password">استخدام كلمة السر</string>
+    <string name="bio_fail">تعذر استخدام البصمة، استخدم كلمة السر</string>
+
+    <!-- built-in document types (display names; the stored value stays Arabic) -->
+    <string name="type_identity">هوية</string>
+    <string name="type_work">عمل</string>
+    <string name="type_car">سيارة</string>
+    <string name="type_home">منزل</string>
+    <string name="type_health">صحة</string>
+    <string name="type_education">تعليم</string>
+    <string name="type_finance">مالية</string>
+    <string name="type_other">أخرى</string>
+</resources>
