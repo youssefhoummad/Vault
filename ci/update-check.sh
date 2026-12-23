@@ -113,7 +113,7 @@ shot 03_after_save.png
 
 echo "== a damaged index must not empty the vault"
 adb shell am force-stop $PKG
-adb shell "printf 'x' >> /data/data/$PKG/files/index.json"   # break the JSON
+adb shell "echo 'not json at all' > /data/data/$PKG/files/index.json"   # break the JSON for real
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
 sleep 6
 dump
