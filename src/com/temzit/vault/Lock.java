@@ -18,6 +18,10 @@ public class Lock {
     static int started = 0;
     static boolean external = false;
     static boolean showing = false;
+    /** When the app last left the foreground (0 = never), used to re-arm the lock after a long absence. */
+    static long leftAt = 0;
+    /** Returning from the share sheet or a file picker within this window keeps the vault open. */
+    static final long RELOCK_AFTER_MS = 120000L;
     /** App password kept in memory only while unlocked by password (used for export). */
     static char[] sessionPw = null;
     static void wipeSession() { if (sessionPw != null) java.util.Arrays.fill(sessionPw, ' '); sessionPw = null; }
@@ -90,9 +94,16 @@ public class Lock {
     // ---- lifecycle hooks called by every activity ----
     public static void onStart(Activity a) {
         started++;
+        boolean cameBack = external;
         external = false;
         if (enabled(a)) a.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         else { a.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE); unlocked = true; }
+        // leaving through a share sheet or picker must not relock, but coming back much later must:
+        // otherwise the vault stays open for as long as the phone is away from the app
+        if (cameBack && unlocked && leftAt > 0 && System.currentTimeMillis() - leftAt > RELOCK_AFTER_MS) {
+            unlocked = false;
+            wipeSession();
+        }
         if (enabled(a) && !unlocked && !(a instanceof LockActivity) && !showing) {
             showing = true;
             a.startActivity(new Intent(a, LockActivity.class));
@@ -100,7 +111,10 @@ public class Lock {
     }
     public static void onStop(Activity a) {
         started--;
-        if (started <= 0 && !a.isChangingConfigurations() && !external) { unlocked = false; wipeSession(); }
+        if (started <= 0 && !a.isChangingConfigurations()) {
+            leftAt = System.currentTimeMillis();
+            if (!external) { unlocked = false; wipeSession(); }
+        }
     }
     /** Call before starting an activity of another app (file picker, share sheet) so it does not relock. */
     public static void noteLaunch(Activity a, Intent i) {

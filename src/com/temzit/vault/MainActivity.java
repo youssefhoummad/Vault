@@ -241,7 +241,11 @@ public class MainActivity extends Activity {
             Map<String, List<Store.Doc>> g = new LinkedHashMap<>();
             List<String> order = Store.allTypes(this, docs);
             for (String t : order) g.put(t, new ArrayList<Store.Doc>());
-            for (Store.Doc d : docs) g.get(d.type).add(d);
+            for (Store.Doc d : docs) {
+                List<Store.Doc> bucket = g.get(d.type);
+                if (bucket == null) { bucket = new ArrayList<>(); g.put(d.type, bucket); }
+                bucket.add(d);
+            }
             for (String t : order) addGroup(Store.icon(this, t) + "  " + L.typeName(this, t), g.get(t));
         } else if (tab == 1) {
             TreeMap<String, List<Store.Doc>> g = new TreeMap<>();
@@ -449,13 +453,14 @@ public class MainActivity extends Activity {
     void editDoc(final Store.Doc d) {
         DocForm.show(this, ui, docs, d, false, new DocForm.Done() {
             public void onSave() {
+                String old = null;
                 if (pendingNew != null) {
-                    String old = d.file;
+                    old = d.file;
                     d.file = pendingNew.file; d.mime = pendingNew.mime;
                     pendingNew = null;
-                    save();
-                    new File(Store.dir(MainActivity.this), old).delete();
-                } else save();
+                }
+                // the replaced file is deleted only once the new one is recorded in the index
+                if (save() && old != null) new File(Store.dir(MainActivity.this), old).delete();
                 refresh(false);
             }
             public void onCancel() { dropPending(); refresh(false); }
@@ -487,8 +492,9 @@ public class MainActivity extends Activity {
         } }).start();
     }
 
-    void save() {
-        try { Store.save(this, docs); } catch (Exception e) { toast(getString(R.string.save_fail, e.getMessage())); }
+    boolean save() {
+        try { Store.save(this, docs); return true; }
+        catch (Exception e) { toast(getString(R.string.save_fail, e.getMessage())); return false; }
     }
 
     void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
@@ -652,6 +658,7 @@ public class MainActivity extends Activity {
             String err = null;
             try {
                 OutputStream os = getContentResolver().openOutputStream(uri, "wt");
+                if (os == null) throw new IOException("cannot open");
                 ZipOutputStream z = new ZipOutputStream(Backup.encrypt(os, pw));
                 z.setLevel(1);
                 z.putNextEntry(new ZipEntry("index.json"));
@@ -662,9 +669,11 @@ public class MainActivity extends Activity {
                     if (!f.exists()) continue;
                     z.putNextEntry(new ZipEntry("f/" + d.file));
                     InputStream in = new FileInputStream(f);
-                    byte[] t = new byte[65536]; int n;
-                    while ((n = in.read(t)) > 0) z.write(t, 0, n);
-                    in.close();
+                    try {
+                        byte[] t = new byte[65536]; int n;
+                        // to -1: a short read must not put a truncated document into the backup
+                        while ((n = in.read(t)) != -1) z.write(t, 0, n);
+                    } finally { in.close(); }
                     z.closeEntry();
                 }
                 z.close();
@@ -697,7 +706,7 @@ public class MainActivity extends Activity {
                     if (n.equals("index.json")) {
                         ByteArrayOutputStream bo = new ByteArrayOutputStream();
                         byte[] t = new byte[8192]; int k;
-                        while ((k = z.read(t)) > 0) bo.write(t, 0, k);
+                        while ((k = z.read(t)) != -1) bo.write(t, 0, k);
                         JSONArray a = new JSONArray(bo.toString("UTF-8"));
                         incoming = new ArrayList<>();
                         for (int i = 0; i < a.length(); i++) incoming.add(Store.Doc.fromJson(a.getJSONObject(i)));
@@ -711,9 +720,11 @@ public class MainActivity extends Activity {
                         File out = new File(Store.dir(MainActivity.this), fn);
                         written.add(out);
                         FileOutputStream o = new FileOutputStream(out);
-                        byte[] t = new byte[65536]; int k;
-                        while ((k = z.read(t)) > 0) o.write(t, 0, k);
-                        o.close();
+                        try {
+                            byte[] t = new byte[65536]; int k;
+                            while ((k = z.read(t)) != -1) o.write(t, 0, k);
+                            o.getFD().sync();
+                        } finally { o.close(); }
                         ids.add(m.id);
                         cur.add(m);
                         added++;

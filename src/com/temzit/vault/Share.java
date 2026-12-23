@@ -40,7 +40,8 @@ public class Share {
         OutputStream o = new FileOutputStream(dst);
         byte[] t = new byte[65536];
         int n;
-        while ((n = in.read(t)) > 0) o.write(t, 0, n);
+        // read to -1: stopping at a 0-byte read would cut the shared copy short
+        while ((n = in.read(t)) != -1) o.write(t, 0, n);
         in.close();
         o.close();
     }
@@ -78,6 +79,7 @@ public class Share {
     }
 
     public static void many(Context c, List<File> fs, String mime, String label) {
+        if (fs == null || fs.isEmpty()) return; // nothing staged: no share sheet rather than a crash
         ArrayList<Uri> us = new ArrayList<>();
         for (File f : fs) us.add(uri(c, f));
         Intent i = new Intent(Intent.ACTION_SEND_MULTIPLE);

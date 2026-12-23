@@ -24,6 +24,8 @@ public class Store {
         public static Doc fromJson(JSONObject o) throws Exception {
             Doc d = new Doc();
             d.id = o.getString("id"); d.title = o.optString("title", ""); d.type = o.optString("type", "أخرى");
+            // a document with no type still has to land in a group, never on a blank header
+            if (d.type.length() == 0) d.type = "أخرى";
             d.owner = o.optString("owner", ""); d.file = o.getString("file"); d.mime = o.optString("mime", "");
             d.expiry = o.optString("expiry", ""); d.added = o.optLong("added", 0);
             return d;
@@ -93,6 +95,13 @@ public class Store {
         List<String> l = customTypes(c);
         l.remove(name);
         sp(c).edit().putString("custom", new JSONArray(l).toString()).apply();
+        // drop the icon and colour that belonged to the removed type
+        try {
+            JSONObject o = emojiMap(c);
+            o.remove(name);
+            sp(c).edit().putString("emoji", o.toString()).apply();
+        } catch (Exception e) { }
+        setColor(c, name, -1);
     }
 
     /** Defaults, then custom types, then any type used by a document. */
@@ -128,20 +137,59 @@ public class Store {
 
     public static File fileOf(Context c, Doc d) { return new File(dir(c), d.file); }
 
+    /** True when the index on disk could not be read in full; save() then keeps the old file intact. */
+    static boolean indexBroken = false;
+
     public static synchronized List<Doc> load(Context c) {
-        List<Doc> l = new ArrayList<>();
         File f = new File(c.getFilesDir(), "index.json");
-        if (!f.exists()) return l;
+        if (!f.exists()) {
+            // the index vanished (a crash between the two writes): fall back to the last good copy
+            List<Doc> bak = readIndex(new File(c.getFilesDir(), "index.json.bak"));
+            return bak != null ? bak : new ArrayList<>();
+        }
+        List<Doc> l = readIndex(f);
+        if (l != null) { indexBroken = false; return l; }
+        // Never hand back half a list: a partial index saved again would drop documents for good.
+        keepBroken(c, f);
+        List<Doc> bak = readIndex(new File(c.getFilesDir(), "index.json.bak"));
+        return bak != null ? bak : new ArrayList<>();
+    }
+
+    /** All-or-nothing read: null when the file is unreadable or not a complete JSON array. */
+    static List<Doc> readIndex(File f) {
+        if (!f.exists()) return null;
         try {
             ByteArrayOutputStream b = new ByteArrayOutputStream();
             InputStream in = new FileInputStream(f);
-            byte[] t = new byte[8192]; int n;
-            while ((n = in.read(t)) > 0) b.write(t, 0, n);
-            in.close();
+            try {
+                byte[] t = new byte[8192]; int n;
+                while ((n = in.read(t)) != -1) b.write(t, 0, n);
+            } finally { in.close(); }
             JSONArray a = new JSONArray(b.toString("UTF-8"));
+            List<Doc> l = new ArrayList<>();
             for (int i = 0; i < a.length(); i++) l.add(Doc.fromJson(a.getJSONObject(i)));
-        } catch (Exception e) { /* keep what we have */ }
-        return l;
+            return l;
+        } catch (Exception e) { return null; }
+    }
+
+    /** Keep the first unreadable index so the documents can still be recovered by hand. */
+    static void keepBroken(Context c, File f) {
+        indexBroken = true;
+        File bad = new File(c.getFilesDir(), "index.json.bad");
+        if (bad.exists()) return;
+        try { copyFile(f, bad); } catch (Exception e) { }
+    }
+
+    static void copyFile(File src, File dst) throws IOException {
+        InputStream in = new FileInputStream(src);
+        try {
+            FileOutputStream o = new FileOutputStream(dst);
+            try {
+                byte[] t = new byte[8192]; int n;
+                while ((n = in.read(t)) != -1) o.write(t, 0, n);
+                o.getFD().sync();
+            } finally { o.close(); }
+        } finally { in.close(); }
     }
 
     public static byte[] toIndexBytes(List<Doc> l) throws Exception {
@@ -151,13 +199,23 @@ public class Store {
     }
 
     public static synchronized void save(Context c, List<Doc> l) throws Exception {
-        File tmp = new File(c.getFilesDir(), "index.json.tmp");
+        File dir = c.getFilesDir();
+        File f = new File(dir, "index.json");
+        File tmp = new File(dir, "index.json.tmp");
         FileOutputStream o = new FileOutputStream(tmp);
-        o.write(toIndexBytes(l));
-        o.getFD().sync();
-        o.close();
-        File f = new File(c.getFilesDir(), "index.json");
-        if (!tmp.renameTo(f)) { f.delete(); tmp.renameTo(f); }
+        try {
+            o.write(toIndexBytes(l));
+            o.getFD().sync();
+        } finally { o.close(); }
+        // keep the last good index, then swap it in; the old file is never deleted before the new one is in place
+        if (f.exists() && !indexBroken) {
+            try { copyFile(f, new File(dir, "index.json.bak")); } catch (Exception e) { }
+        }
+        if (!tmp.renameTo(f)) {
+            copyFile(tmp, f);
+            tmp.delete();
+        }
+        indexBroken = false;
     }
 
     public static String displayName(Context c, Uri u) {
@@ -198,9 +256,15 @@ public class Store {
         if (in == null) throw new IOException("cannot open");
         try {
             FileOutputStream o = new FileOutputStream(out);
-            byte[] t = new byte[65536]; int n;
-            while ((n = in.read(t)) > 0) o.write(t, 0, n);
-            o.close();
+            try {
+                byte[] t = new byte[65536]; int n;
+                // read to -1: a provider may return 0 and then more, and stopping at 0 truncates the document
+                while ((n = in.read(t)) != -1) o.write(t, 0, n);
+                o.getFD().sync();
+            } finally { o.close(); }
+        } catch (IOException | RuntimeException e) {
+            out.delete(); // never leave a half-copied document behind
+            throw e;
         } finally { in.close(); }
         return d;
     }

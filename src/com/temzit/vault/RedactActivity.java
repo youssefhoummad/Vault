@@ -31,6 +31,8 @@ public class RedactActivity extends Activity {
         @Override protected int sizeOf(Integer k, Bitmap b) { return b.getByteCount(); }
     };
     final Map<Integer, List<RectF>> pageRects = new HashMap<>();
+    /** Rectangles as they were when the share started (taken on the UI thread, read by the share thread). */
+    Map<Integer, List<RectF>> burnSnapshot;
     TextView pageTv;
 
     @Override protected void attachBaseContext(Context b) { super.attachBaseContext(Ui.wrap(b)); }
@@ -202,24 +204,32 @@ public class RedactActivity extends Activity {
                 }).show();
     }
 
+    /** Copy of the rectangles, so a share never races the finger drawing another one. */
+    Map<Integer, List<RectF>> snapshotRects() {
+        Map<Integer, List<RectF>> m = new HashMap<>();
+        for (Map.Entry<Integer, List<RectF>> e : pageRects.entrySet()) m.put(e.getKey(), new ArrayList<>(e.getValue()));
+        return m;
+    }
+
     /** Burn every rectangle into its page bitmap, exactly what gets shared. */
     Bitmap burnedPage(int i) {
         Bitmap out = pageBitmap(i).copy(Bitmap.Config.ARGB_8888, true);
         Canvas c = new Canvas(out);
         Paint p = new Paint();
         p.setColor(Color.BLACK);
-        List<RectF> r = pageRects.get(i);
+        List<RectF> r = burnSnapshot != null ? burnSnapshot.get(i) : pageRects.get(i);
         if (r != null) for (RectF f : r) c.drawRect(f, p);
         return out;
     }
 
     void shareRedacted() {
         Toast.makeText(this, getString(R.string.preparing_image), Toast.LENGTH_SHORT).show();
+        final List<RectF> snap = new ArrayList<>(rv.rects);
         new Thread(new Runnable() { public void run() {
             File out = null;
             try {
                 Share.clean(RedactActivity.this);
-                Bitmap burned = rv.burned();
+                Bitmap burned = rv.burned(snap);
                 out = Share.savePng(RedactActivity.this, burned, Share.baseName(doc.title) + "-" + getString(R.string.redacted_suffix));
                 burned.recycle();
             } catch (Exception e) { }
@@ -232,6 +242,8 @@ public class RedactActivity extends Activity {
     }
 
     void shareRedactedPdf(final boolean asPdf) {
+        if (pageCount <= 0) { Toast.makeText(this, getString(R.string.share_fail), Toast.LENGTH_LONG).show(); return; }
+        burnSnapshot = snapshotRects();
         Toast.makeText(this, getString(R.string.preparing_pages), Toast.LENGTH_SHORT).show();
         new Thread(new Runnable() { public void run() {
             String err = null;
@@ -360,11 +372,11 @@ public class RedactActivity extends Activity {
             if (!rects.isEmpty()) { rects.remove(rects.size() - 1); invalidate(); }
         }
 
-        /** Copy of the current page with every rectangle burned in black. */
-        Bitmap burned() {
+        /** Copy of the current page with the given rectangles burned in black. */
+        Bitmap burned(List<RectF> rs) {
             Bitmap out = bm.copy(Bitmap.Config.ARGB_8888, true);
             Canvas c = new Canvas(out);
-            for (RectF r : rects) c.drawRect(r, black);
+            for (RectF r : rs) c.drawRect(r, black);
             return out;
         }
 

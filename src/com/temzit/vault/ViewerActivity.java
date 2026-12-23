@@ -8,7 +8,6 @@ import android.graphics.*;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.pdf.PdfRenderer;
-import android.media.ExifInterface;
 import android.os.Build;
 import android.content.Intent;
 import android.os.Bundle;
@@ -148,16 +147,20 @@ public class ViewerActivity extends Activity {
     void edit() {
         DocForm.show(this, ui, all, doc, false, new DocForm.Done() {
             public void onSave() {
+                String old = null;
                 if (pendingNew != null) {
-                    String old = doc.file;
+                    old = doc.file;
                     doc.file = pendingNew.file; doc.mime = pendingNew.mime;
                     pendingNew = null;
-                    try { Store.save(ViewerActivity.this, all); } catch (Exception e) { }
+                }
+                boolean saved = true;
+                try { Store.save(ViewerActivity.this, all); } catch (Exception e) { saved = false; }
+                // the replaced file is deleted only once the index records the new one
+                if (saved && old != null) {
                     new File(Store.dir(ViewerActivity.this), old).delete();
                     recreate();
                     return;
                 }
-                try { Store.save(ViewerActivity.this, all); } catch (Exception e) { }
                 titleTv.setText(doc.title);
             }
             public void onCancel() { dropPending(); }
@@ -244,10 +247,12 @@ public class ViewerActivity extends Activity {
             PdfRenderer r = new PdfRenderer(ParcelFileDescriptor.open(Store.fileOf(ViewerActivity.this, doc), ParcelFileDescriptor.MODE_READ_ONLY));
             final List<File> pages = new ArrayList<>();
             int n = r.getPageCount();
+            if (n == 0) { r.close(); throw new IOException("empty pdf"); }
             for (int i = 0; i < n; i++) {
                 PdfRenderer.Page p = r.openPage(i);
                 int w = Math.min(p.getWidth() * 2, 1800);
-                Bitmap bm = Bitmap.createBitmap(w, (int) ((float) w * p.getHeight() / p.getWidth()), Bitmap.Config.ARGB_8888);
+                int ph2 = p.getWidth() > 0 ? (int) ((float) w * p.getHeight() / p.getWidth()) : w;
+                Bitmap bm = Bitmap.createBitmap(w, ph2, Bitmap.Config.ARGB_8888);
                 bm.eraseColor(Color.WHITE);
                 p.render(bm, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT);
                 p.close();
@@ -361,7 +366,9 @@ public class ViewerActivity extends Activity {
                 final ImageView iv = (v instanceof ImageView) ? (ImageView) v : new ImageView(ViewerActivity.this);
                 iv.setBackgroundColor(Color.WHITE);
                 iv.setScaleType(ImageView.ScaleType.FIT_XY);
-                iv.setLayoutParams(new AbsListView.LayoutParams(sw, (int) ((float) sw * ph[pos] / pw[pos])));
+                // a damaged page can report width 0; never divide by it
+                int rowH = pw[pos] > 0 ? (int) ((float) sw * ph[pos] / pw[pos]) : sw;
+                iv.setLayoutParams(new AbsListView.LayoutParams(sw, rowH));
                 iv.setTag(pos);
                 Bitmap c = cache.get(pos);
                 if (c != null) { iv.setImageBitmap(c); return iv; }
@@ -372,7 +379,8 @@ public class ViewerActivity extends Activity {
                         synchronized (renderer) {
                             if (isDestroyed()) return;
                             PdfRenderer.Page p = renderer.openPage(pos);
-                            bm = Bitmap.createBitmap(renderW, (int) ((float) renderW * ph[pos] / pw[pos]), Bitmap.Config.ARGB_8888);
+                            int bh = pw[pos] > 0 ? (int) ((float) renderW * ph[pos] / pw[pos]) : renderW;
+                            bm = Bitmap.createBitmap(renderW, bh, Bitmap.Config.ARGB_8888);
                             bm.eraseColor(Color.WHITE);
                             p.render(bm, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
                             p.close();

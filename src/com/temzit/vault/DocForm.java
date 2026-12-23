@@ -134,6 +134,10 @@ public class DocForm {
         final AlertDialog dlg = b.create();
         dlg.show();
         ui.styleDialog(dlg);
+        // the host updates this note while the form is open; drop the view reference when it closes
+        dlg.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            public void onDismiss(DialogInterface di) { replaceNote = null; }
+        });
         dlg.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
             String t = title.getText().toString().trim();
             String ty = types.get(typeSp.getSelectedItemPosition());
