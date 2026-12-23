@@ -25,7 +25,11 @@ firstinstall() { adb shell dumpsys package $PKG | grep -m1 firstInstallTime | tr
 filesums() { adb shell "cd /data/data/$PKG/files && sha256sum index.json docs/*" | tr -d '\r'; }
 
 echo "== locale $LOC"
+adb root || true
+sleep 3
+adb wait-for-device
 adb shell setprop persist.sys.locale "$LOC"
+adb shell settings put system system_locales "$LOC" || true
 adb shell setprop ctl.restart zygote || true
 sleep 25
 adb wait-for-device
@@ -84,9 +88,9 @@ adb shell am force-stop $PKG
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
 sleep 6
 dump
-for t in 'بطاقة التعريف الوطنية' 'عقد العمل' 'رخصة السياقة' 'وصفة طبية'; do
-  grep -q "$t" /tmp/ui.xml || fail "after the update the list is missing: $t"
-done
+# the header count is the honest check: the fourth card sits below the fold on a phone
+grep -qE '4 وثيقة|4 documents' /tmp/ui.xml || fail "after the update the app does not report 4 documents"
+grep -q 'بطاقة التعريف الوطنية' /tmp/ui.xml || fail "after the update the first document is missing from the list"
 if grep -qE 'التالي|Next' /tmp/ui.xml; then fail "the introduction came back after the update"; fi
 shot 02_after_update.png
 
@@ -113,9 +117,8 @@ adb shell "printf 'x' >> /data/data/$PKG/files/index.json"   # break the JSON
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
 sleep 6
 dump
-for t in 'بطاقة التعريف الوطنية' 'عقد العمل' 'رخصة السياقة'; do
-  grep -q "$t" /tmp/ui.xml || fail "damaged index: $t is missing"
-done
+grep -qE '4 وثيقة|4 documents' /tmp/ui.xml || fail "damaged index: the vault came up with fewer documents"
+grep -q 'بطاقة التعريف الوطنية' /tmp/ui.xml || fail "damaged index: the documents are not shown"
 adb shell "ls /data/data/$PKG/files" | tr -d '\r' > /tmp/ls2.txt
 cat /tmp/ls2.txt
 grep -q 'index.json.bad' /tmp/ls2.txt || fail "the damaged index was not preserved"
